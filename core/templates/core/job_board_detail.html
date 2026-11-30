@@ -1,8 +1,9 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block title %}{{ posting.title }} — You're Hired{% endblock %}
 {% block content %}
   <a href="{% url 'core:job_board' %}" class="text-sm font-medium text-indigo-600 hover:underline"
-    >&larr; Back to the job board</a
+    >&larr; {% trans "Back to the job board" %}</a
   >
 
   <div
@@ -18,7 +19,7 @@
       {% if posting.source_url %}
         &middot;
         <a href="{{ posting.source_url }}" rel="noopener noreferrer" class="font-medium text-indigo-600 hover:underline"
-          >source</a
+          >{% trans "source" %}</a
         >
       {% endif %}
     </p>
@@ -36,10 +37,10 @@
         ></div>
       {% else %}
         <p class="text-sm text-slate-600">
-          <a href="{% url 'login' %}?next={{ request.path }}" class="font-semibold text-indigo-600 hover:underline">Log in</a>
-          or
-          <a href="{% url 'register' %}" class="font-semibold text-indigo-600 hover:underline">register</a>
-          to build your application for this job.
+          <a href="{% url 'login' %}?next={{ request.path }}" class="font-semibold text-indigo-600 hover:underline">{% trans "Log in" %}</a>
+          {% trans "or" %}
+          <a href="{% url 'register' %}" class="font-semibold text-indigo-600 hover:underline">{% trans "register" %}</a>
+          {% trans "to build your application for this job." %}
         </p>
       {% endif %}
     </div>

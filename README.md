@@ -96,6 +96,25 @@ randomness encoded as 24 chars plus 1 checksum char (25 total, alphabet
 `0-9A-HJ-KMNP-TV-Z` + checksum symbols `*~$@+`) — instead of serial integers
 (`core/ids.py`, `<uid:uid>` path converter). Integer PKs stay internal.
 
+## Internationalization (en / it / fr / de / es)
+
+`LocaleMiddleware` picks the language per request from the `django_language`
+cookie (set via `POST /i18n/setlang/`, wired to the navbar language switcher),
+then the `Accept-Language` header, then English. All UI strings — templates,
+form labels, flash messages, status/role labels, even the transactional email
+subjects/bodies — go through `{% trans %}`/`gettext`; catalogs live in
+`locale/<lang>/LC_MESSAGES/django.po` (compiled `.mo` committed so deploys and
+CI need no gettext tooling). Regenerate after changing strings:
+
+```bash
+uv run python manage.py makemessages -l it -l fr -l de -l es -e py -e html -e txt
+# fill msgstr, then:
+uv run python manage.py compilemessages
+```
+
+`core/tests/test_i18n.py` pins detection, the setlang round-trip, per-language
+rendered pages and catalog completeness (no empty msgstr, `.mo` present).
+
 ## Development
 
 ```bash

@@ -1,7 +1,7 @@
-Hi {{ user.username }},
+{% load i18n %}{% blocktrans with username=user.username ttl=ttl_hours url=url %}Hi {{ username }},
 
-Confirm your You're Hired account by opening this link (valid for {{ ttl_hours }} hours, single use):
+Confirm your You're Hired account by opening this link (valid for {{ ttl }} hours, single use):
 
 {{ url }}
 
-If you did not create an account, you can ignore this email.
+If you did not create an account, you can ignore this email.{% endblocktrans %}

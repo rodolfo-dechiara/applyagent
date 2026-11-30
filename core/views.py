@@ -18,6 +18,7 @@ from django.template.loader import render_to_string
 from django.urls import reverse, reverse_lazy
 from django.utils import timezone
 from django.utils.decorators import method_decorator
+from django.utils.translation import gettext as _
 from django.views.generic import DetailView, FormView, ListView, TemplateView, UpdateView, View
 
 from agent.service import (
@@ -134,14 +135,18 @@ class RegisterView(FormView):
         if sent:
             messages.info(
                 self.request,
-                "Account created — we sent a verification link to your email. "
-                "You can log in once you click it.",
+                _(
+                    "Account created — we sent a verification link to your email. "
+                    "You can log in once you click it."
+                ),
             )
         else:
             messages.error(
                 self.request,
-                "Account created, but we could not send the verification email — "
-                "please try resending it from the login page.",
+                _(
+                    "Account created, but we could not send the verification email — "
+                    "please try resending it from the login page."
+                ),
             )
         return super().form_valid(form)
 
@@ -183,7 +188,7 @@ class VerifyEmailView(View):
             )
             messages.error(
                 request,
-                "That verification link has expired — request a new one from the login page.",
+                _("That verification link has expired — request a new one from the login page."),
             )
             return redirect("resend_verification")
         user.is_active = True
@@ -192,7 +197,7 @@ class VerifyEmailView(View):
         user.backend = "django.contrib.auth.backends.ModelBackend"
         login(request, user)
         security_logger.info("email_verified user=%s ip=%s", user.username, client_ip(request))
-        messages.success(request, "Email verified — welcome to You're Hired!")
+        messages.success(request, _("Email verified — welcome to You're Hired!"))
         return redirect("core:dashboard")
 
 
@@ -212,15 +217,20 @@ class ResendVerificationView(FormView):
             if not send_verification_email(self.request, user):
                 messages.error(
                     self.request,
-                    "We could not send the verification email right now — please try again later.",
+                    _(
+                        "We could not send the verification email right now — "
+                        "please try again later."
+                    ),
                 )
                 return super().form_valid(form)
         else:
             security_logger.info("verification_resend_noop ip=%s", client_ip(self.request))
         messages.info(
             self.request,
-            "If that address is registered and not yet verified, we've sent a new "
-            "verification link.",
+            _(
+                "If that address is registered and not yet verified, we've sent a new "
+                "verification link."
+            ),
         )
         return super().form_valid(form)
 
@@ -272,7 +282,7 @@ class ProfileView(LoginRequiredMixin, View):
         form = ProfileForm(request.POST, instance=self.get_profile())
         if form.is_valid():
             form.save()
-            messages.success(request, "Profile saved.")
+            messages.success(request, _("Profile saved."))
             return redirect("core:dashboard")
         return render(request, self.template_name, {"form": form})
 
@@ -327,7 +337,7 @@ class JobCreateView(LoginRequiredMixin, FormView):
             job.save()
             messages.success(
                 self.request,
-                "Job offer published on the public board — candidates can now apply to it.",
+                _("Job offer published on the public board — candidates can now apply to it."),
             )
             return redirect("core:job_board_detail", uid=job.uid)
         job.save()
@@ -335,13 +345,16 @@ class JobCreateView(LoginRequiredMixin, FormView):
         if error is not None:
             messages.error(
                 self.request,
-                f"Generation failed: {error} You can regenerate from the application page.",
+                _("Generation failed: %(error)s You can regenerate from the application page.")
+                % {"error": error},
             )
         else:
             messages.success(
                 self.request,
-                "Application package generated — review and edit it; nothing is "
-                "final until you say so.",
+                _(
+                    "Application package generated — review and edit it; nothing is "
+                    "final until you say so."
+                ),
             )
         return redirect("core:application_detail", uid=application.uid)
 
@@ -454,7 +467,7 @@ class JobBoardApplyView(LoginRequiredMixin, View):
         if clone is not None:
             existing = Application.objects.filter(job=clone, user=request.user).first()
             if existing is not None:
-                messages.info(request, "You already have an application for this posting.")
+                messages.info(request, _("You already have an application for this posting."))
                 return redirect("core:application_detail", uid=existing.uid)
         else:
             clone = JobPosting.objects.create(
@@ -470,13 +483,17 @@ class JobBoardApplyView(LoginRequiredMixin, View):
         application.save(update_fields=["source_posting"])
         if error is not None:
             messages.error(
-                request, f"Generation failed: {error} You can regenerate from the application page."
+                request,
+                _("Generation failed: %(error)s You can regenerate from the application page.")
+                % {"error": error},
             )
         else:
             messages.success(
                 request,
-                "Application package generated — review and edit it; nothing is "
-                "final until you say so.",
+                _(
+                    "Application package generated — review and edit it; nothing is "
+                    "final until you say so."
+                ),
             )
         return redirect("core:application_detail", uid=application.uid)
 
@@ -521,10 +538,10 @@ class ApplicationRegenerateView(ApplicationMixin, View):
         try:
             package = generate_application_package(profile, application.job)
         except GenerationError as exc:
-            messages.error(request, f"Regeneration failed: {exc}")
+            messages.error(request, _("Regeneration failed: %(exc)s") % {"exc": exc})
         else:
             apply_package(application, package)
-            messages.success(request, "Package regenerated — review it again.")
+            messages.success(request, _("Package regenerated — review it again."))
         if request.headers.get("HX-Request") == "true":
             return render(request, "core/_package.html", {"application": application})
         return redirect("core:application_detail", uid=application.uid)
@@ -542,7 +559,7 @@ class ApplicationEditView(ApplicationMixin, UpdateView):
         return str(reverse_lazy("core:application_detail", kwargs={"uid": self.object.uid}))
 
     def form_valid(self, form: ApplicationEditForm) -> HttpResponse:
-        messages.success(self.request, "Review saved — this is your edit, not the agent's.")
+        messages.success(self.request, _("Review saved — this is your edit, not the agent's."))
         return super().form_valid(form)
 
 
@@ -554,11 +571,14 @@ class ApplicationStatusView(ApplicationMixin, View):
         new_status = request.POST.get("status", "")
         valid = {value for value, _label in Application.Status.choices}
         if new_status not in valid:
-            messages.error(request, f"Unknown status: {new_status!r}.")
+            messages.error(request, _("Unknown status: %(status)r.") % {"status": new_status})
             return redirect("core:application_detail", uid=application.uid)
         application.status = new_status
         application.save(update_fields=["status", "updated_at"])
-        messages.success(request, f"Status updated to {application.get_status_display()}.")
+        messages.success(
+            request,
+            _("Status updated to %(status)s.") % {"status": application.get_status_display()},
+        )
         return redirect("core:application_detail", uid=application.uid)
 
 
@@ -574,7 +594,7 @@ class ApplicationSendView(ApplicationMixin, View):
         application = get_object_or_404(self.get_queryset(), uid=kwargs["uid"])
         detail = redirect("core:application_detail", uid=application.uid)
         if application.status == Application.Status.SUBMITTED:
-            messages.error(request, "Already submitted — you can't send it twice.")
+            messages.error(request, _("Already submitted — you can't send it twice."))
             return detail
         origin = application.source_posting or application.job
         owner = origin.owner
@@ -584,19 +604,26 @@ class ApplicationSendView(ApplicationMixin, View):
             pdf = make_cv_pdf(profile)
             username = request.user.get_username()
             safe_name = re.sub(r"[^A-Za-z0-9_.-]", "_", username)
-            subject = f"New application for {origin.title} at {origin.company} — {username}"
+            subject = _("New application for %(title)s at %(company)s — %(username)s") % {
+                "title": origin.title,
+                "company": origin.company,
+                "username": username,
+            }
             score = application.match_score
             body = (
-                f"Hi {owner.get_username()},\n\n"
-                f"{username} applied to your posting "
-                f'"{origin.title}" at {origin.company}.\n\n'
-                f"--- Tailored summary ---\n{application.tailored_summary}\n\n"
-                f"--- Cover letter ---\n{application.cover_letter}\n\n"
-                f"--- Match score: {score}/100 ---\n"
+                _("Hi %(owner)s,\n\n") % {"owner": owner.get_username()}
+                + _(' %(username)s applied to your posting "%(title)s" at %(company)s.\n\n')
+                % {"username": username, "title": origin.title, "company": origin.company}
+                + _("--- Tailored summary ---\n%(text)s\n\n")
+                % {"text": application.tailored_summary}
+                + _("--- Cover letter ---\n%(text)s\n\n") % {"text": application.cover_letter}
+                + _("--- Match score: %(score)s/100 ---\n") % {"score": score}
                 + "\n".join(f"- {reason}" for reason in application.match_reasons)
-                + "\n\n--- Red flags ---\n"
+                + "\n\n"
+                + _("--- Red flags ---\n")
                 + "\n".join(f"- {flag}" for flag in application.red_flags)
-                + "\n\nThe candidate's CV is attached as a PDF.\n"
+                + "\n\n"
+                + _("The candidate's CV is attached as a PDF.\n")
             )
             message = EmailMessage(subject, body, settings.DEFAULT_FROM_EMAIL, [owner.email])
             message.attach(f"CV_{safe_name}.pdf", pdf, "application/pdf")
@@ -610,8 +637,10 @@ class ApplicationSendView(ApplicationMixin, View):
                 )
                 messages.error(
                     request,
-                    "Sending failed (email error) — the application was NOT submitted. "
-                    "You can try again.",
+                    _(
+                        "Sending failed (email error) — the application was NOT submitted. "
+                        "You can try again."
+                    ),
                 )
                 return detail
             security_logger.info(
@@ -623,15 +652,19 @@ class ApplicationSendView(ApplicationMixin, View):
             application.status = Application.Status.SUBMITTED
             application.save(update_fields=["status", "updated_at"])
             messages.success(
-                request, f"Sent to {owner.email} with your CV (PDF) attached. Good luck! ✨"
+                request,
+                _("Sent to %(email)s with your CV (PDF) attached. Good luck! ✨")
+                % {"email": owner.email},
             )
         else:
             application.status = Application.Status.SUBMITTED
             application.save(update_fields=["status", "updated_at"])
             messages.info(
                 request,
-                "Marked as submitted — this posting was pasted by a candidate, "
-                "so there is no recruiter to notify.",
+                _(
+                    "Marked as submitted — this posting was pasted by a candidate, "
+                    "so there is no recruiter to notify."
+                ),
             )
         return detail
 
@@ -649,5 +682,5 @@ class ApplicationDeleteView(ApplicationMixin, View):
         application = get_object_or_404(self.get_queryset(), uid=kwargs["uid"])
         job = application.job
         job.delete()  # cascades to the application
-        messages.success(request, "Application and posting deleted.")
+        messages.success(request, _("Application and posting deleted."))
         return redirect("core:dashboard")

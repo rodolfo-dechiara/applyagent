@@ -1,16 +1,17 @@
 {% extends "base.html" %}
-{% block title %}Dashboard — You're Hired{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Dashboard" %} — You're Hired{% endblock %}
 {% block content %}
   <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
     <h1
       class="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 bg-clip-text text-2xl font-extrabold sm:text-3xl tracking-tight text-transparent"
     >
-      Your applications
+      {% trans "Your applications" %}
     </h1>
     <a
       href="{% url 'core:job_new' %}"
       class="rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition hover:brightness-110"
-      >Paste a job posting</a
+      >{% trans "Paste a job posting" %}</a
     >
   </div>
 
@@ -18,9 +19,8 @@
     <div
       class="mb-6 rounded-2xl border border-amber-200/80 bg-gradient-to-r from-amber-50 to-orange-50 p-4 text-sm text-amber-900 shadow-sm"
     >
-      You haven't created your profile yet — the agent drafts everything from
-      it.
-      <a href="{% url 'core:profile' %}" class="font-semibold text-amber-700 underline">Create your profile</a>
+      {% trans "You haven't created your profile yet — the agent drafts everything from it." %}
+      <a href="{% url 'core:profile' %}" class="font-semibold text-amber-700 underline">{% trans "Create your profile" %}</a>
     </div>
   {% endif %}
 
@@ -43,14 +43,14 @@
             >
             {% if application.match_score is not None %}
               <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600"
-                >match {{ application.match_score }}/100</span
+                >{% blocktrans with score=application.match_score %}match {{ score }}/100{% endblocktrans %}</span
               >
             {% endif %}
-            <span class="text-xs text-slate-400">{{ application.agent_mode }} mode</span>
+            <span class="text-xs text-slate-400">{% blocktrans with mode=application.agent_mode %}{{ mode }} mode{% endblocktrans %}</span>
             {% if application.job.is_public %}
               <span
                 class="rounded-full bg-fuchsia-100 px-2.5 py-0.5 text-xs font-semibold text-fuchsia-800 ring-1 ring-fuchsia-200/60"
-                >Public</span
+                >{% trans "Public" %}</span
               >
             {% endif %}
           </div>
@@ -61,9 +61,9 @@
     <div
       class="rounded-2xl border border-dashed border-indigo-200 bg-white/60 p-10 text-center text-slate-500 shadow-sm"
     >
-      <p class="text-lg font-semibold text-slate-600">No applications yet</p>
+      <p class="text-lg font-semibold text-slate-600">{% trans "No applications yet" %}</p>
       <p class="mt-1 text-sm">
-        Paste a job posting and the agent will draft the full package for you to review.
+        {% trans "Paste a job posting and the agent will draft the full package for you to review." %}
       </p>
     </div>
   {% endif %}

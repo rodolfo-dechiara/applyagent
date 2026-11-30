@@ -1,14 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Register — You're Hired{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Register" %} — You're Hired{% endblock %}
 {% block content %}
   <div class="mx-auto w-full max-w-md">
     <h1
       class="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 bg-clip-text text-center text-2xl font-extrabold sm:text-3xl tracking-tight text-transparent"
     >
-      Create your account
+      {% trans "Create your account" %}
     </h1>
     <p class="mt-2 text-center text-sm text-slate-500">
-      One master profile, pasted postings, agent-drafted packages you review.
+      {% trans "One master profile, pasted postings, agent-drafted packages you review." %}
     </p>
     <form
       method="post"
@@ -27,12 +28,12 @@
         type="submit"
         class="w-full rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition hover:brightness-110"
       >
-        Register
+        {% trans "Register" %}
       </button>
     </form>
     <p class="mt-4 text-center text-sm text-slate-500">
-      Already registered?
-      <a href="{% url 'login' %}" class="font-semibold text-indigo-600 hover:underline">Log in</a>
+      {% trans "Already registered?" %}
+      <a href="{% url 'login' %}" class="font-semibold text-indigo-600 hover:underline">{% trans "Log in" %}</a>
     </p>
   </div>
 {% endblock %}

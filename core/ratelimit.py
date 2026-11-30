@@ -16,6 +16,7 @@ from typing import Any, TypeVar, cast
 from django.conf import settings
 from django.core.cache import cache
 from django.http import HttpRequest, HttpResponse
+from django.utils.translation import gettext as _
 
 from core.security import client_ip, logger
 
@@ -60,7 +61,7 @@ def rate_limited(
             identifier = ident(request) if ident is not None else client_ip(request)
             if not is_allowed(scope, identifier, default_limit, default_window):
                 logger.warning("rate_limit_hit scope=%s identifier=%s", scope, identifier)
-                return HttpResponse("Too many attempts — please try again later.", status=429)
+                return HttpResponse(_("Too many attempts — please try again later."), status=429)
             return view(request, *args, **kwargs)
 
         return cast(F, wrapper)

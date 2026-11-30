@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block title %}{{ application.job.title }} — You're Hired{% endblock %}
 {% block content %}
-  <a href="{% url 'core:dashboard' %}" class="text-sm font-medium text-indigo-600 hover:underline">← Dashboard</a>
+  <a href="{% url 'core:dashboard' %}" class="text-sm font-medium text-indigo-600 hover:underline">← {% trans "Dashboard" %}</a>
 
   <div class="mt-3 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
     <div>
@@ -10,10 +11,10 @@
       >
         {{ application.job.title }}
       </h1>
-      <p class="mt-1 text-slate-500">at {{ application.job.company }}</p>
+      <p class="mt-1 text-slate-500">{% blocktrans with company=application.job.company %}at {{ company }}{% endblocktrans %}</p>
       {% if application.job.source_url %}
         <p class="mt-1 text-sm">
-          <a href="{{ application.job.source_url }}" class="font-medium text-indigo-600 underline hover:text-violet-600" rel="noopener">Source posting ↗</a>
+          <a href="{{ application.job.source_url }}" class="font-medium text-indigo-600 underline hover:text-violet-600" rel="noopener">{% trans "Source posting" %} ↗</a>
         </p>
       {% endif %}
     </div>
@@ -30,7 +31,7 @@
           <button
             type="submit"
             class="rounded-lg border border-slate-200 bg-white/80 px-2.5 py-1 text-xs font-medium text-slate-600 shadow-sm backdrop-blur transition hover:border-indigo-300 hover:text-indigo-700"
-            title="Mark as {{ label }}"
+            title="{% blocktrans with label=label %}Mark as {{ label }}{% endblocktrans %}"
           >
             {{ label }}
           </button>
@@ -46,10 +47,10 @@
         type="submit"
         class="rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/30 transition hover:brightness-110"
       >
-        Approve &amp; send to recruiter <span class="shine">✨</span>
+        {% trans "Approve & send to recruiter" %} <span class="shine">✨</span>
       </button>
       <p class="mt-1 text-xs text-slate-500">
-        Approving sends the presentation below to the recruiter with your CV attached as a PDF.
+        {% trans "Approving sends the presentation below to the recruiter with your CV attached as a PDF." %}
       </p>
     </form>
   {% endif %}
@@ -63,17 +64,17 @@
       hx-swap="outerHTML"
       hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
     >
-      ✨ Regenerate with the agent
+      ✨ {% trans "Regenerate with the agent" %}
     </button>
     <a
       href="{% url 'core:application_edit' uid=application.uid %}"
       class="rounded-lg border border-slate-200 bg-white/80 px-3 py-2 font-medium text-slate-700 shadow-sm backdrop-blur transition hover:border-indigo-300 hover:text-indigo-700"
-      >Edit (review pass)</a
+      >{% trans "Edit (review pass)" %}</a
     >
     <a
       href="{% url 'core:application_delete' uid=application.uid %}"
       class="rounded-lg border border-red-200 bg-white/80 px-3 py-2 font-medium text-red-600 shadow-sm backdrop-blur transition hover:bg-red-50"
-      >Delete</a
+      >{% trans "Delete" %}</a
     >
   </div>
 

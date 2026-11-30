@@ -6,6 +6,8 @@ from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm, UsernameField
 from django.contrib.auth.models import User
 from django.core.validators import MaxLengthValidator
+from django.utils.functional import Promise
+from django.utils.translation import gettext_lazy as _
 
 from core.models import Account, Application, JobPosting, Profile
 
@@ -42,7 +44,7 @@ def _cap_lengths(form: forms.BaseForm, limits: dict[str, int]) -> None:
 class LoginForm(AuthenticationForm):
     """The login field accepts the username or the account email."""
 
-    username = UsernameField(label="Username or email")
+    username = UsernameField(label=_("Username or email"))
 
 
 class RegisterForm(UserCreationForm):
@@ -53,8 +55,8 @@ class RegisterForm(UserCreationForm):
     role = forms.ChoiceField(
         choices=Account.Role.choices,
         initial=Account.Role.CANDIDATE,
-        label="I am a",
-        help_text="Candidates get AI-drafted applications; recruiters publish job offers.",
+        label=_("I am a"),
+        help_text=_("Candidates get AI-drafted applications; recruiters publish job offers."),
     )
 
     class Meta:
@@ -89,6 +91,14 @@ class ProfileForm(forms.ModelForm):
             "links",
             "cv_text",
         ]
+        labels: ClassVar[dict[str, str | Promise]] = {
+            "headline": _("Headline"),
+            "skills": _("Skills"),
+            "experience": _("Experience"),
+            "education": _("Education"),
+            "links": _("Links"),
+            "cv_text": _("CV text"),
+        }
         widgets: ClassVar[dict[str, forms.Widget]] = {
             "headline": forms.TextInput(attrs={"class": INPUT_CLASS}),
             "skills": forms.Textarea(attrs={"class": TEXTAREA_CLASS}),
@@ -114,11 +124,15 @@ class JobPostingForm(forms.ModelForm):
             "source_url": forms.URLInput(attrs={"class": INPUT_CLASS}),
             "is_public": forms.CheckboxInput(attrs={"class": "h-4 w-4 accent-indigo-600"}),
         }
-        labels: ClassVar[dict[str, str]] = {
-            "is_public": "List this posting on the public job board",
+        labels: ClassVar[dict[str, str | Promise]] = {
+            "title": _("Title"),
+            "company": _("Company"),
+            "description": _("Description (paste the full posting)"),
+            "source_url": _("Source URL (optional)"),
+            "is_public": _("List this posting on the public job board"),
         }
-        help_texts: ClassVar[dict[str, str]] = {
-            "is_public": (
+        help_texts: ClassVar[dict[str, str | Promise]] = {
+            "is_public": _(
                 "Anyone can then see it on /jobs/ and build their own application "
                 "from it. Off by default — your posting stays private."
             ),
@@ -135,6 +149,10 @@ class ApplicationEditForm(forms.ModelForm):
     class Meta:
         model = Application
         fields: ClassVar[list[str]] = ["tailored_summary", "cover_letter"]
+        labels: ClassVar[dict[str, str | Promise]] = {
+            "tailored_summary": _("Tailored summary"),
+            "cover_letter": _("Cover letter"),
+        }
         widgets: ClassVar[dict[str, forms.Widget]] = {
             "tailored_summary": forms.Textarea(attrs={"class": TEXTAREA_CLASS}),
             "cover_letter": forms.Textarea(attrs={"class": TEXTAREA_CLASS + " min-h-64"}),

@@ -1,14 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Log in — You're Hired{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Log in" %} — You're Hired{% endblock %}
 {% block content %}
   <div class="mx-auto w-full max-w-md">
     <h1
       class="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 bg-clip-text text-center text-2xl font-extrabold sm:text-3xl tracking-tight text-transparent"
     >
-      Welcome back
+      {% trans "Welcome back" %}
     </h1>
     <p class="mt-2 text-center text-sm text-slate-500">
-      Log in — the agent drafts, you decide.
+      {% trans "Log in — the agent drafts, you decide." %}
     </p>
     <form
       method="post"
@@ -31,16 +32,16 @@
         type="submit"
         class="w-full rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition hover:brightness-110"
       >
-        Log in
+        {% trans "Log in" %}
       </button>
     </form>
     <p class="mt-4 text-center text-sm text-slate-500">
-      No account yet?
-      <a href="{% url 'register' %}" class="font-semibold text-indigo-600 hover:underline">Register</a>
+      {% trans "No account yet?" %}
+      <a href="{% url 'register' %}" class="font-semibold text-indigo-600 hover:underline">{% trans "Register" %}</a>
       ·
-      <a href="{% url 'password_reset' %}" class="text-indigo-600 hover:underline">Forgot password?</a>
+      <a href="{% url 'password_reset' %}" class="text-indigo-600 hover:underline">{% trans "Forgot password?" %}</a>
       ·
-      <a href="{% url 'resend_verification' %}" class="text-indigo-600 hover:underline">Resend verification link</a>
+      <a href="{% url 'resend_verification' %}" class="text-indigo-600 hover:underline">{% trans "Resend verification link" %}</a>
     </p>
   </div>
 {% endblock %}

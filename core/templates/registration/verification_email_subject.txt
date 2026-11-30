@@ -1,1 +1,1 @@
-Verify your You're Hired email address
+{% load i18n %}{% trans "Verify your You're Hired email address" %}

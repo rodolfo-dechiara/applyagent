@@ -1,0 +1,991 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 19:26+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? "
+"1 : 2;\n"
+
+#: core/forms.py:46
+msgid "Username or email"
+msgstr "Nombre de usuario o correo electrónico"
+
+#: core/forms.py:57
+msgid "I am a"
+msgstr "Soy"
+
+#: core/forms.py:59
+msgid "Candidates get AI-drafted applications; recruiters publish job offers."
+msgstr "Los candidatos reciben solicitudes generadas por IA; los reclutadores publican ofertas de trabajo."
+
+#: core/forms.py:96
+msgid "Headline"
+msgstr "Titular"
+
+#: core/forms.py:97
+msgid "Skills"
+msgstr "Habilidades"
+
+#: core/forms.py:98
+msgid "Experience"
+msgstr "Experiencia"
+
+#: core/forms.py:99
+msgid "Education"
+msgstr "Formación"
+
+#: core/forms.py:100
+msgid "Links"
+msgstr "Enlaces"
+
+#: core/forms.py:101
+msgid "CV text"
+msgstr "Texto del CV"
+
+#: core/forms.py:129
+msgid "Title"
+msgstr "Título"
+
+#: core/forms.py:130
+msgid "Company"
+msgstr "Empresa"
+
+#: core/forms.py:131
+msgid "Description (paste the full posting)"
+msgstr "Descripción (pega la oferta completa)"
+
+#: core/forms.py:132
+msgid "Source URL (optional)"
+msgstr "URL de origen (opcional)"
+
+#: core/forms.py:133
+msgid "List this posting on the public job board"
+msgstr "Listar esta oferta en el tablón público"
+
+#: core/forms.py:137
+msgid ""
+"Anyone can then see it on /jobs/ and build their own application from it. "
+"Off by default — your posting stays private."
+msgstr "Cualquiera podrá verla en /jobs/ y crear su propia solicitud. Desactivado por defecto: tu oferta sigue siendo privada."
+
+#: core/forms.py:154 core/templates/core/_package.html:15
+msgid "Tailored summary"
+msgstr "Resumen personalizado"
+
+#: core/forms.py:155 core/templates/core/_package.html:23
+msgid "Cover letter"
+msgstr "Carta de presentación"
+
+#: core/models.py:28
+msgid "Candidate"
+msgstr "Candidato"
+
+#: core/models.py:29
+msgid "Recruiter"
+msgstr "Reclutador"
+
+#: core/models.py:88
+msgid "Draft"
+msgstr "Borrador"
+
+#: core/models.py:89
+msgid "Ready"
+msgstr "Lista"
+
+#: core/models.py:90
+msgid "Submitted"
+msgstr "Enviada"
+
+#: core/models.py:91
+msgid "Interview"
+msgstr "Entrevista"
+
+#: core/models.py:92
+msgid "Offer"
+msgstr "Oferta"
+
+#: core/models.py:93
+msgid "Rejected"
+msgstr "Rechazada"
+
+#: core/ratelimit.py:64
+msgid "Too many attempts — please try again later."
+msgstr "Demasiados intentos: inténtalo de nuevo más tarde."
+
+#: core/templates/403_csrf.html:3 core/templates/403_csrf.html:11
+msgid "Security check failed"
+msgstr "Falló la comprobación de seguridad"
+
+#: core/templates/403_csrf.html:14
+msgid ""
+"The form you submitted carried an outdated security token. This happens when "
+"the page was opened <em>before</em> you logged in or out in another tab — "
+"for your protection, the token changes on every login."
+msgstr "El formulario enviado tenía una ficha de seguridad caducada. Ocurre cuando la página se abrió <em>antes</em> de iniciar o cerrar sesión en otra pestaña; por su seguridad, la ficha cambia en cada inicio de sesión."
+
+#: core/templates/403_csrf.html:17
+msgid "Reload the page"
+msgstr "Recarga la página"
+
+#: core/templates/403_csrf.html:24
+#: core/templates/registration/password_change_done.html:21
+msgid "Back to dashboard"
+msgstr "Volver al panel"
+
+#: core/templates/403_csrf.html:30
+msgid "Go to log in"
+msgstr "Ir a iniciar sesión"
+
+#: core/templates/403_csrf.html:36
+msgid "Browse the job board"
+msgstr "Explorar el tablón de ofertas"
+
+#: core/templates/base.html:153 core/templates/base.html:216
+#: core/templates/core/application_detail.html:5
+#: core/templates/core/dashboard.html:3
+msgid "Dashboard"
+msgstr "Panel"
+
+#: core/templates/base.html:156 core/templates/base.html:181
+#: core/templates/base.html:219 core/templates/base.html:241
+msgid "Jobs"
+msgstr "Empleos"
+
+#: core/templates/base.html:159 core/templates/base.html:222
+#: core/templates/core/profile_form.html:3
+msgid "My profile"
+msgstr "Mi perfil"
+
+#: core/templates/base.html:164 core/templates/base.html:227
+msgid "Paste a job"
+msgstr "Pegar empleo"
+
+#: core/templates/base.html:173 core/templates/base.html:236
+msgid "Log out"
+msgstr "Cerrar sesión"
+
+#: core/templates/base.html:184 core/templates/base.html:244
+#: core/templates/core/job_board_detail.html:40
+#: core/templates/core/landing.html:49 core/templates/registration/login.html:3
+#: core/templates/registration/login.html:35
+#: core/templates/registration/register.html:36
+msgid "Log in"
+msgstr "Iniciar sesión"
+
+#: core/templates/base.html:189 core/templates/base.html:249
+#: core/templates/registration/login.html:40
+#: core/templates/registration/register.html:3
+#: core/templates/registration/register.html:31
+msgid "Register"
+msgstr "Registrarse"
+
+#: core/templates/base.html:198
+msgid "Toggle navigation menu"
+msgstr "Alternar el menú de navegación"
+
+#: core/templates/base.html:229
+#, python-format
+msgid "Signed in as %(user.username)s"
+msgstr "Sesión iniciada como %(user.username)s"
+
+#: core/templates/core/_insight.html:6
+#, python-format
+msgid "The AI insight could not be generated: %(error)s"
+msgstr "No se pudo generar la valoración de IA: %(error)s"
+
+#: core/templates/core/_insight.html:11
+#, python-format
+msgid "✨ match %(score)s/100"
+msgstr "✨ coincidencia %(score)s/100"
+
+#: core/templates/core/_insight.html:12
+#, python-format
+msgid "%(mode)s mode · %(model)s"
+msgstr "%(mode)s · %(model)s"
+
+#: core/templates/core/_insight.html:14
+msgid "Why this score"
+msgstr "Por qué esta puntuación"
+
+#: core/templates/core/_insight.html:18 core/templates/core/_package.html:68
+msgid "Red flags"
+msgstr "Alertas"
+
+#: core/templates/core/_insight.html:23
+#, python-format
+msgid "%(n)s screening answers drafted · full package preview after you apply."
+msgstr "%(n)s respuestas de filtro en borrador · vista previa completa después de aplicar."
+
+#: core/templates/core/_insight.html:30
+msgid "Apply"
+msgstr "Aplicar"
+
+#: core/templates/core/_insight.html:32
+msgid ""
+"Prepares your application and opens the preview — you approve it before "
+"anything is sent."
+msgstr "Prepara tu solicitud y abre la vista previa: tú la apruebas antes de que se envíe nada."
+
+#: core/templates/core/_language_switcher.html:8
+#: core/templates/core/_language_switcher.html:9
+msgid "Language"
+msgstr "Idioma"
+
+#: core/templates/core/_package.html:6
+#, python-format
+msgid "Drafted by %(mode)s mode"
+msgstr "Borrador creado en modo %(mode)s"
+
+#: core/templates/core/_package.html:7
+#, python-format
+msgid "model %(model)s"
+msgstr "modelo %(model)s"
+
+#: core/templates/core/_package.html:8
+#, python-format
+msgid "at %(at)s"
+msgstr "el %(at)s"
+
+#: core/templates/core/_package.html:9
+msgid ""
+"Draft only — the agent drafts, you decide; nothing is submitted anywhere."
+msgstr "Solo borrador: el agente propone, tú decides; no se envía nada a ninguna parte."
+
+#: core/templates/core/_package.html:31
+msgid "Screening answers"
+msgstr "Respuestas de filtro"
+
+#: core/templates/core/_package.html:39
+msgid "No screening answers drafted."
+msgstr "No hay respuestas de filtro en borrador."
+
+#: core/templates/core/_package.html:46
+msgid "Match score"
+msgstr "Puntuación de coincidencia"
+
+#: core/templates/core/_package.html:56
+msgid "No score drafted."
+msgstr "Sin puntuación en borrador."
+
+#: core/templates/core/_package.html:71
+msgid "None drafted."
+msgstr "Ninguna."
+
+#: core/templates/core/_score_badge.html:4
+msgid "AI match score between your profile and this posting"
+msgstr "Puntuación de coincidencia con IA entre tu perfil y esta oferta"
+
+#: core/templates/core/_score_badge.html:5
+#, python-format
+msgid "✨ match %(score)s/100 · %(mode)s"
+msgstr "✨ coincidencia %(score)s/100 · %(mode)s"
+
+#: core/templates/core/application_confirm_delete.html:3
+#, python-format
+msgid "Delete — %(title)s"
+msgstr "Eliminar — %(title)s"
+
+#: core/templates/core/application_confirm_delete.html:12
+msgid "Delete this application?"
+msgstr "¿Eliminar esta solicitud?"
+
+#: core/templates/core/application_confirm_delete.html:15
+#, python-format
+msgid ""
+"This removes the application\n"
+"        <strong class=\"text-slate-800\">%(title)s at %(company)s</strong>\n"
+"        and the pasted job posting too. This cannot be undone."
+msgstr ""
+"Esto elimina la solicitud\n"
+"        <strong class=\"text-slate-800\">%(title)s en %(company)s</strong>\n"
+"        y también la oferta pegada. No se puede deshacer."
+
+#: core/templates/core/application_confirm_delete.html:25
+msgid "Yes, delete application and posting"
+msgstr "Sí, eliminar solicitud y oferta"
+
+#: core/templates/core/application_confirm_delete.html:30
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: core/templates/core/application_detail.html:14
+#, python-format
+msgid "at %(company)s"
+msgstr "en %(company)s"
+
+#: core/templates/core/application_detail.html:17
+msgid "Source posting"
+msgstr "Oferta de origen"
+
+#: core/templates/core/application_detail.html:34
+#, python-format
+msgid "Mark as %(label)s"
+msgstr "Marcar como %(label)s"
+
+#: core/templates/core/application_detail.html:50
+msgid "Approve & send to recruiter"
+msgstr "Aprobar y enviar al reclutador"
+
+#: core/templates/core/application_detail.html:53
+msgid ""
+"Approving sends the presentation below to the recruiter with your CV "
+"attached as a PDF."
+msgstr "Al aprobar, se envía la presentación de abajo al reclutador con tu CV adjunto como PDF."
+
+#: core/templates/core/application_detail.html:67
+msgid "Regenerate with the agent"
+msgstr "Regenerar con el agente"
+
+#: core/templates/core/application_detail.html:72
+msgid "Edit (review pass)"
+msgstr "Editar (revisión)"
+
+#: core/templates/core/application_detail.html:77
+msgid "Delete"
+msgstr "Eliminar"
+
+#: core/templates/core/application_form.html:3
+#, python-format
+msgid "Review — %(title)s"
+msgstr "Revisión — %(title)s"
+
+#: core/templates/core/application_form.html:5
+msgid "Back to the application"
+msgstr "Volver a la solicitud"
+
+#: core/templates/core/application_form.html:9
+#, python-format
+msgid "Review pass: %(title)s"
+msgstr "Revisión: %(title)s"
+
+#: core/templates/core/application_form.html:12
+msgid ""
+"The agent drafts, you decide. Edit the summary and cover letter freely — "
+"your version is what gets saved."
+msgstr "El agente propone, tú decides. Edita libremente el resumen y la carta: tu versión es la que se guarda."
+
+#: core/templates/core/application_form.html:30
+msgid "Save review"
+msgstr "Guardar revisión"
+
+#: core/templates/core/dashboard.html:9
+msgid "Your applications"
+msgstr "Tus solicitudes"
+
+#: core/templates/core/dashboard.html:14 core/templates/core/job_form.html:3
+#: core/templates/core/job_form.html:8
+msgid "Paste a job posting"
+msgstr "Pega una oferta de trabajo"
+
+#: core/templates/core/dashboard.html:22
+msgid ""
+"You haven't created your profile yet — the agent drafts everything from it."
+msgstr "Aún no has creado tu perfil: el agente deriva todo de ahí."
+
+#: core/templates/core/dashboard.html:23
+msgid "Create your profile"
+msgstr "Crea tu perfil"
+
+#: core/templates/core/dashboard.html:46
+#, python-format
+msgid "match %(score)s/100"
+msgstr "coincidencia %(score)s/100"
+
+#: core/templates/core/dashboard.html:49
+#, python-format
+msgid "%(mode)s mode"
+msgstr "modo %(mode)s"
+
+#: core/templates/core/dashboard.html:53
+msgid "Public"
+msgstr "Público"
+
+#: core/templates/core/dashboard.html:64
+msgid "No applications yet"
+msgstr "Aún no hay solicitudes"
+
+#: core/templates/core/dashboard.html:66
+msgid ""
+"Paste a job posting and the agent will draft the full package for you to "
+"review."
+msgstr "Pega una oferta y el agente preparará el paquete completo para que lo revises."
+
+#: core/templates/core/job_board.html:3 core/templates/core/job_board.html:9
+msgid "Job board"
+msgstr "Tablón de ofertas"
+
+#: core/templates/core/job_board.html:14
+msgid "Paste your own job"
+msgstr "Pega tu propia oferta"
+
+#: core/templates/core/job_board.html:19
+msgid ""
+"Public postings shared by the community. Pick one and the agent drafts your "
+"application package for it — nothing is final until you review it."
+msgstr "Ofertas públicas compartidas por la comunidad. Elige una y el agente prepara tu paquete de solicitud: nada es definitivo hasta que lo revises."
+
+#: core/templates/core/job_board.html:26
+msgid "Demo mode is on: the board is seeded with fake postings marked"
+msgstr "Modo demo activo: el tablón tiene ofertas falsas marcadas"
+
+#: core/templates/core/job_board.html:45
+#, python-format
+msgid "posted %(date)s"
+msgstr "publicado el %(date)s"
+
+#: core/templates/core/job_board.html:51
+#: core/templates/core/job_board_detail.html:22
+msgid "source"
+msgstr "fuente"
+
+#: core/templates/core/job_board.html:63
+msgid "🔒 Log in to see your AI match score"
+msgstr "🔒 Inicia sesión para ver tu puntuación de coincidencia con IA"
+
+#: core/templates/core/job_board.html:73
+msgid "No public job postings yet"
+msgstr "Aún no hay ofertas públicas"
+
+#: core/templates/core/job_board.html:75
+msgid ""
+"Be the first to share one — paste a posting and tick \"list it on the job "
+"board\"."
+msgstr "Sé el primero en compartir una: pega una oferta y marca \"listarla en el tablón público\"."
+
+#: core/templates/core/job_board_detail.html:6
+msgid "Back to the job board"
+msgstr "Volver al tablón"
+
+#: core/templates/core/job_board_detail.html:41
+msgid "or"
+msgstr "o"
+
+#: core/templates/core/job_board_detail.html:42
+msgid "register"
+msgstr "regístrate"
+
+#: core/templates/core/job_board_detail.html:43
+msgid "to build your application for this job."
+msgstr "para crear tu solicitud para esta oferta."
+
+#: core/templates/core/job_form.html:11
+msgid ""
+"Postings arrive by paste only — nothing is scraped. On save, the agent "
+"immediately drafts the full application package (in demo mode it produces "
+"clearly-marked placeholder output) and takes you to the review page."
+msgstr "Los anuncios llegan solo pegándolos, sin scraping. Al guardar, el agente prepara de inmediato el paquete completo (en modo demo, salida de marcador claramente indicada) y te lleva a la página de revisión."
+
+#: core/templates/core/job_form.html:40
+msgid "Save posting & generate package"
+msgstr "Guardar oferta y generar paquete"
+
+#: core/templates/core/landing.html:3
+msgid "the agent drafts, you decide"
+msgstr "el agente propone, tú decides"
+
+#: core/templates/core/landing.html:11
+msgid "Candidate-side job applications, drafted by an agent"
+msgstr "Solicitudes del lado del candidato, redactadas por un agente"
+
+#: core/templates/core/landing.html:27
+msgid "Ready when you are."
+msgstr "Listo cuando tú lo estés."
+
+#: core/templates/core/landing.html:29
+msgid "One profile, every application drafted for you — and approved by you."
+msgstr "Un solo perfil, cada solicitud preparada para ti — y aprobada por ti."
+
+#: core/templates/core/landing.html:35
+msgid "Browse jobs"
+msgstr "Ver empleos"
+
+#: core/templates/core/landing.html:41
+msgid "Go to my dashboard"
+msgstr "Ir a mi panel"
+
+#: core/templates/core/landing.html:47
+msgid "Create a free account"
+msgstr "Crear una cuenta gratis"
+
+#: core/templates/core/landing.html:59
+msgid ""
+"Paste a job posting. The agent drafts your tailored summary, cover letter, "
+"screening answers, match score and red flags —"
+msgstr "Pega una oferta de trabajo. El agente redacta tu resumen personalizado, la carta de presentación, las respuestas de filtro, la puntuación de coincidencia y las alertas —"
+
+#: core/templates/core/landing.html:60
+msgid "you review and edit everything; nothing is submitted without you."
+msgstr "tú lo revisas y editas todo; no se envía nada sin tu aprobación."
+
+#: core/templates/core/landing.html:72
+msgid "Paste any posting"
+msgstr "Pega cualquier oferta"
+
+#: core/templates/core/landing.html:74
+msgid ""
+"No scraping, no job-board accounts — postings arrive by paste, or pick one "
+"from the public board."
+msgstr "Sin scraping ni cuentas en portales: las ofertas llegan pegándolas o elige una del tablón público."
+
+#: core/templates/core/landing.html:84
+msgid "The agent drafts the package"
+msgstr "El agente prepara el paquete"
+
+#: core/templates/core/landing.html:86
+msgid ""
+"Tailored summary, cover letter, screening answers, match score with reasons "
+"— and honest red flags for anything your profile doesn't support. It never "
+"invents facts about you."
+msgstr "Resumen personalizado, carta, respuestas de filtro, puntuación con motivos — y alertas honestas sobre lo que tu perfil no respalda. Nunca inventa datos sobre ti."
+
+#: core/templates/core/landing.html:96
+msgid "You review, you decide"
+msgstr "Tú revisas, tú decides"
+
+#: core/templates/core/landing.html:98
+msgid ""
+"Edit every field, track each application from draft to offer. Nothing is "
+"final — or sent — until you say so."
+msgstr "Edita cada campo, sigue cada solicitud del borrador a la oferta. Nada es definitivo — ni enviado — hasta que tú lo digas."
+
+#: core/templates/core/landing.html:110
+msgid "How it works"
+msgstr "Cómo funciona"
+
+#: core/templates/core/landing.html:119
+msgid "Build your master profile once"
+msgstr "Crea tu perfil maestro una sola vez"
+
+#: core/templates/core/landing.html:120
+msgid ""
+"Skills, experience, education, CV — the agent drafts everything from it."
+msgstr "Habilidades, experiencia, formación, CV: el agente lo deriva todo de ahí."
+
+#: core/templates/core/landing.html:129
+msgid "Paste a job or pick one from the board"
+msgstr "Pega una oferta o elige una del tablón"
+
+#: core/templates/core/landing.html:130
+msgid ""
+"The full package is generated immediately, with provenance (demo or Mistral)."
+msgstr "El paquete completo se genera de inmediato, con su procedencia (demo o Mistral)."
+
+#: core/templates/core/landing.html:139
+msgid "Review, edit, track"
+msgstr "Revisa, edita, haz seguimiento"
+
+#: core/templates/core/landing.html:140
+msgid "Your edits are yours. Move each application from draft to offer."
+msgstr "Tus ediciones son tuyas. Lleva cada solicitud del borrador a la oferta."
+
+#: core/templates/core/landing.html:155
+msgid "Latest on the job board"
+msgstr "Lo último en el tablón"
+
+#: core/templates/core/landing.html:158
+msgid "See all jobs"
+msgstr "Ver todas las ofertas"
+
+#: core/templates/core/landing.html:165
+msgid "Demo mode: the board below is seeded with fake postings marked"
+msgstr "Modo demo: abajo hay ofertas falsas marcadas"
+
+#: core/templates/core/landing.html:191
+msgid "No public postings yet —"
+msgstr "Aún no hay ofertas públicas —"
+
+#: core/templates/core/landing.html:192
+msgid "browse the board"
+msgstr "explora el tablón"
+
+#: core/templates/core/landing.html:193
+msgid "or paste the first one yourself."
+msgstr "o pega la primera tú mismo."
+
+#: core/templates/core/profile_form.html:8
+msgid "Your master profile"
+msgstr "Tu perfil maestro"
+
+#: core/templates/core/profile_form.html:11
+msgid ""
+"The agent grounds every draft in this profile and never invents facts — keep "
+"it accurate and complete."
+msgstr "El agente basa cada borrador en este perfil y nunca inventa datos: mantenlo exacto y completo."
+
+#: core/templates/core/profile_form.html:29
+msgid "Save profile"
+msgstr "Guardar perfil"
+
+#: core/templates/registration/login.html:9
+msgid "Welcome back"
+msgstr "Bienvenido de nuevo"
+
+#: core/templates/registration/login.html:12
+msgid "Log in — the agent drafts, you decide."
+msgstr "Iniciar sesión: el agente propone, tú decides."
+
+#: core/templates/registration/login.html:39
+msgid "No account yet?"
+msgstr "¿Aún no tienes cuenta?"
+
+#: core/templates/registration/login.html:42
+msgid "Forgot password?"
+msgstr "¿Olvidaste tu contraseña?"
+
+#: core/templates/registration/login.html:44
+#: core/templates/registration/resend_verification.html:9
+msgid "Resend verification link"
+msgstr "Reenviar enlace de verificación"
+
+#: core/templates/registration/password_change_done.html:3
+#: core/templates/registration/password_change_done.html:17
+#: core/templates/registration/password_reset_complete.html:3
+#: core/templates/registration/password_reset_complete.html:17
+msgid "Password changed"
+msgstr "Contraseña cambiada"
+
+#: core/templates/registration/password_change_done.html:19
+#: core/templates/registration/password_reset_complete.html:19
+msgid "Your password has been updated."
+msgstr "Tu contraseña se ha actualizado."
+
+#: core/templates/registration/password_change_form.html:3
+msgid "Change password"
+msgstr "Cambiar contraseña"
+
+#: core/templates/registration/password_change_form.html:9
+msgid "Change your password"
+msgstr "Cambia tu contraseña"
+
+#: core/templates/registration/password_change_form.html:28
+#: core/templates/registration/password_reset_confirm.html:29
+msgid "Save new password"
+msgstr "Guardar nueva contraseña"
+
+#: core/templates/registration/password_reset_complete.html:21
+msgid "Log in with your new password"
+msgstr "Inicia sesión con tu nueva contraseña"
+
+#: core/templates/registration/password_reset_confirm.html:3
+#: core/templates/registration/password_reset_confirm.html:9
+msgid "Choose a new password"
+msgstr "Elige una contraseña nueva"
+
+#: core/templates/registration/password_reset_confirm.html:34
+msgid "That reset link is invalid or has expired."
+msgstr "Ese enlace de restablecimiento no es válido o ha caducado."
+
+#: core/templates/registration/password_reset_confirm.html:35
+msgid "Request a new one"
+msgstr "Solicitar uno nuevo"
+
+#: core/templates/registration/password_reset_done.html:3
+msgid "Reset link sent"
+msgstr "Enlace de restablecimiento enviado"
+
+#: core/templates/registration/password_reset_done.html:17
+#: core/templates/registration/register_done.html:3
+#: core/templates/registration/register_done.html:17
+msgid "Check your inbox"
+msgstr "Revisa tu bandeja de entrada"
+
+#: core/templates/registration/password_reset_done.html:20
+msgid ""
+"If an account exists for that address, we've sent a password reset link. It "
+"expires after a short time and works once."
+msgstr "Si existe una cuenta para esa dirección, te hemos enviado un enlace para restablecer la contraseña. Caduca pronto y solo vale una vez."
+
+#: core/templates/registration/password_reset_done.html:23
+#: core/templates/registration/password_reset_form.html:32
+#: core/templates/registration/register_done.html:26
+#: core/templates/registration/resend_verification.html:31
+msgid "Back to log in"
+msgstr "Volver a iniciar sesión"
+
+#: core/templates/registration/password_reset_email.html:1
+#, python-format
+msgid ""
+"Hi %(username)s,\n"
+"\n"
+"Someone (hopefully you) asked to reset your You're Hired password. Open this "
+"link\n"
+"to choose a new one — it expires after a short time and works once:\n"
+"\n"
+"%(protocol)s://%(domain)s%(reset_url)s\n"
+"\n"
+"If you didn't ask for this, you can ignore this email; your password stays "
+"unchanged."
+msgstr ""
+"Hola %(username)s,\n"
+"\n"
+"Alguien (esperemos que tú) pidió restablecer tu contraseña de You're Hired. Abre este enlace\n"
+"para elegir una nueva — caduca pronto y solo vale una vez:\n"
+"\n"
+"%(protocol)s://%(domain)s%(reset_url)s\n"
+"\n"
+"Si no fuiste tú, ignora este correo; tu contraseña no cambia."
+
+#: core/templates/registration/password_reset_form.html:3
+msgid "Reset password"
+msgstr "Restablecer contraseña"
+
+#: core/templates/registration/password_reset_form.html:9
+msgid "Reset your password"
+msgstr "Restablece tu contraseña"
+
+#: core/templates/registration/password_reset_form.html:11
+msgid "Enter your account email and we'll send a reset link."
+msgstr "Escribe el correo de tu cuenta y te enviaremos un enlace para restablecerla."
+
+#: core/templates/registration/password_reset_form.html:28
+msgid "Send reset link"
+msgstr "Enviar enlace de restablecimiento"
+
+#: core/templates/registration/password_reset_subject.txt:1
+msgid "Reset your You're Hired password"
+msgstr "Restablece tu contraseña de You're Hired"
+
+#: core/templates/registration/register.html:9
+msgid "Create your account"
+msgstr "Crea tu cuenta"
+
+#: core/templates/registration/register.html:12
+msgid "One master profile, pasted postings, agent-drafted packages you review."
+msgstr "Un perfil maestro, ofertas pegadas, paquetes del agente que tú revisas."
+
+#: core/templates/registration/register.html:35
+msgid "Already registered?"
+msgstr "¿Ya tienes cuenta?"
+
+#: core/templates/registration/register_done.html:20
+msgid ""
+"If that address is registered and not yet verified, we've sent a "
+"verification link. Click it to activate your account — the link expires "
+"after 24 hours."
+msgstr "Si esa dirección está registrada y aún no verificada, te hemos enviado un enlace de verificación. Haz clic para activar tu cuenta: el enlace caduca tras 24 horas."
+
+#: core/templates/registration/register_done.html:23
+msgid "Didn't get it?"
+msgstr "¿No lo recibiste?"
+
+#: core/templates/registration/register_done.html:24
+msgid "Resend the link"
+msgstr "Reenviar el enlace"
+
+#: core/templates/registration/resend_verification.html:3
+msgid "Resend verification"
+msgstr "Reenviar verificación"
+
+#: core/templates/registration/resend_verification.html:27
+msgid "Send link"
+msgstr "Enviar enlace"
+
+#: core/templates/registration/verification_email_body.txt:1
+#, python-format
+msgid ""
+"Hi %(username)s,\n"
+"\n"
+"Confirm your You're Hired account by opening this link (valid for %(ttl)s "
+"hours, single use):\n"
+"\n"
+"%(url)s\n"
+"\n"
+"If you did not create an account, you can ignore this email."
+msgstr ""
+"Hola %(username)s,\n"
+"\n"
+"Confirma tu cuenta de You're Hired abriendo este enlace (válido %(ttl)s horas, un solo uso):\n"
+"\n"
+"%(url)s\n"
+"\n"
+"Si no creaste una cuenta, ignora este correo."
+
+#: core/templates/registration/verification_email_subject.txt:1
+msgid "Verify your You're Hired email address"
+msgstr "Verifica tu dirección de correo de You're Hired"
+
+#: core/views.py:139
+msgid ""
+"Account created — we sent a verification link to your email. You can log in "
+"once you click it."
+msgstr "Cuenta creada: te hemos enviado un enlace de verificación. Podrás iniciar sesión tras hacer clic en él."
+
+#: core/views.py:147
+msgid ""
+"Account created, but we could not send the verification email — please try "
+"resending it from the login page."
+msgstr "Cuenta creada, pero no pudimos enviar el correo de verificación: inténtalo de nuevo desde la página de inicio de sesión."
+
+#: core/views.py:192
+msgid ""
+"That verification link has expired — request a new one from the login page."
+msgstr "Ese enlace de verificación ha caducado: pide uno nuevo desde la página de inicio de sesión."
+
+#: core/views.py:202
+msgid "Email verified — welcome to You're Hired!"
+msgstr "Correo verificado: ¡bienvenido a You're Hired!"
+
+#: core/views.py:223
+msgid ""
+"We could not send the verification email right now — please try again later."
+msgstr "No pudimos enviar el correo de verificación ahora: inténtalo más tarde."
+
+#: core/views.py:232
+msgid ""
+"If that address is registered and not yet verified, we've sent a new "
+"verification link."
+msgstr "Si esa dirección está registrada y aún no verificada, te hemos enviado un nuevo enlace de verificación."
+
+#: core/views.py:286
+msgid "Profile saved."
+msgstr "Perfil guardado."
+
+#: core/views.py:342
+msgid ""
+"Job offer published on the public board — candidates can now apply to it."
+msgstr "Oferta publicada en el tablón público: los candidatos ya pueden aplicar."
+
+#: core/views.py:352 core/views.py:492
+#, python-format
+msgid ""
+"Generation failed: %(error)s You can regenerate from the application page."
+msgstr "Falló la generación: %(error)s Puedes regenerar desde la página de la solicitud."
+
+#: core/views.py:360 core/views.py:500
+msgid ""
+"Application package generated — review and edit it; nothing is final until "
+"you say so."
+msgstr "Paquete generado: revísalo y edítalo; nada es definitivo hasta que tú lo digas."
+
+#: core/views.py:475
+msgid "You already have an application for this posting."
+msgstr "Ya tienes una solicitud para esta oferta."
+
+#: core/views.py:547
+#, python-format
+msgid "Regeneration failed: %(exc)s"
+msgstr "Falló la regeneración: %(exc)s"
+
+#: core/views.py:550
+msgid "Package regenerated — review it again."
+msgstr "Paquete regenerado: revísalo otra vez."
+
+#: core/views.py:569
+msgid "Review saved — this is your edit, not the agent's."
+msgstr "Revisión guardada: esta es tu edición, no la del agente."
+
+#: core/views.py:582
+#, python-format
+msgid "Unknown status: %(status)r."
+msgstr "Estado desconocido: %(status)r."
+
+#: core/views.py:588
+#, python-format
+msgid "Status updated to %(status)s."
+msgstr "Estado actualizado a %(status)s."
+
+#: core/views.py:605
+msgid "Already submitted — you can't send it twice."
+msgstr "Ya enviada: no puedes enviarla dos veces."
+
+#: core/views.py:615
+#, python-format
+msgid "New application for %(title)s at %(company)s — %(username)s"
+msgstr "Nueva solicitud para %(title)s en %(company)s — %(username)s"
+
+#: core/views.py:622
+#, python-format
+msgid ""
+"Hi %(owner)s,\n"
+"\n"
+msgstr ""
+"Hola %(owner)s,\n"
+"\n"
+""
+
+#: core/views.py:623
+#, python-format
+msgid ""
+" %(username)s applied to your posting \"%(title)s\" at %(company)s.\n"
+"\n"
+msgstr ""
+" %(username)s se ha presentado a tu oferta «%(title)s» en %(company)s.\n"
+"\n"
+""
+
+#: core/views.py:625
+#, python-format
+msgid ""
+"--- Tailored summary ---\n"
+"%(text)s\n"
+"\n"
+msgstr ""
+"--- Resumen personalizado ---\n"
+"%(text)s\n"
+"\n"
+""
+
+#: core/views.py:627
+#, python-format
+msgid ""
+"--- Cover letter ---\n"
+"%(text)s\n"
+"\n"
+msgstr ""
+"--- Carta de presentación ---\n"
+"%(text)s\n"
+"\n"
+""
+
+#: core/views.py:628
+#, python-format
+msgid "--- Match score: %(score)s/100 ---\n"
+msgstr ""
+"--- Puntuación de coincidencia: %(score)s/100 ---\n"
+""
+
+#: core/views.py:631
+msgid "--- Red flags ---\n"
+msgstr ""
+"--- Alertas ---\n"
+""
+
+#: core/views.py:634
+msgid "The candidate's CV is attached as a PDF.\n"
+msgstr ""
+"El CV del candidato va adjunto como PDF.\n"
+""
+
+#: core/views.py:649
+msgid ""
+"Sending failed (email error) — the application was NOT submitted. You can "
+"try again."
+msgstr "Falló el envío (error de correo): la solicitud NO se envió. Puedes intentarlo de nuevo."
+
+#: core/views.py:664
+#, python-format
+msgid "Sent to %(email)s with your CV (PDF) attached. Good luck! ✨"
+msgstr "Enviada a %(email)s con tu CV (PDF) adjunto. ¡Buena suerte! ✨"
+
+#: core/views.py:673
+msgid ""
+"Marked as submitted — this posting was pasted by a candidate, so there is no "
+"recruiter to notify."
+msgstr "Marcada como enviada: esta oferta la pegó un candidato, así que no hay ningún reclutador al que avisar."
+
+#: core/views.py:693
+msgid "Application and posting deleted."
+msgstr "Solicitud y oferta eliminadas."

@@ -9,6 +9,7 @@ from django.contrib.auth.models import User
 from django.core.validators import MaxValueValidator, MinValueValidator, URLValidator
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from core.ids import new_id
 
@@ -24,8 +25,8 @@ class Account(models.Model):
     job offers). Created at registration; existing users default to candidate."""
 
     class Role(models.TextChoices):
-        CANDIDATE = "candidate", "Candidate"
-        RECRUITER = "recruiter", "Recruiter"
+        CANDIDATE = "candidate", _("Candidate")
+        RECRUITER = "recruiter", _("Recruiter")
 
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="account"
@@ -84,12 +85,12 @@ class Application(models.Model):
     """
 
     class Status(models.TextChoices):
-        DRAFT = "draft", "Draft"
-        READY = "ready", "Ready"
-        SUBMITTED = "submitted", "Submitted"
-        INTERVIEW = "interview", "Interview"
-        OFFER = "offer", "Offer"
-        REJECTED = "rejected", "Rejected"
+        DRAFT = "draft", _("Draft")
+        READY = "ready", _("Ready")
+        SUBMITTED = "submitted", _("Submitted")
+        INTERVIEW = "interview", _("Interview")
+        OFFER = "offer", _("Offer")
+        REJECTED = "rejected", _("Rejected")
 
     class AgentMode(models.TextChoices):
         MISTRAL = "mistral", "Mistral"
